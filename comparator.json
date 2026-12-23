@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SetPair.tuza_large",
+    "SetPair.tuza_two",
+    "SetPair.tuza_large_left",
+    "SetPair.tuza_two_left",
+    "SetPair.ground_le_large",
+    "SetPair.ground_le_two",
+    "SetPair.ground_eq_large_iff",
+    "SetPair.ground_eq_two_iff",
+    "SetPair.tuzaSize_eq_M_iff",
+    "SetPair.exists_isTuza",
+    "SetPair.isTuza_system",
+    "SetPair.isTuza_unique",
+    "SetPair.vmax_large",
+    "SetPair.vmax_three",
+    "SetPair.critical_eq_large_iff",
+    "SetPair.critical_eq_three_iff",
+    "SetPair.isTuza_critical"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

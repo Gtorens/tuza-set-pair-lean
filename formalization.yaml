@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tuza's problem on the ground sets of intersecting set-pair systems"
+  description: >-
+    An intersecting set-pair system is a family of pairs (A_i, B_i) of finite sets such that A_i and B_j
+    are disjoint if and only if i = j. Let n(a,b) be the largest possible number of elements in the
+    union of all these sets if |A_i| = a and |B_i| = b for all i. Tuza (1985) gave a construction with
+    M(a,b) = max (m + binom(m,b)(a+b-m)) elements, where the maximum is over b ≤ m ≤ a+b, and asked
+    whether it is optimal for all a ≥ b+2. This project proves in Lean that n(a,b) = M(a,b) for every b
+    ≥ 2 if a ≥ 500(b+1)!(b+1)^(b+1), and for b = 2 and every a ≥ 2. For b ≥ 3 and smaller a the problem
+    remains open. The project also proves that Tuza's construction with m = ⌈b(a+b)/(b+1)⌉ is the only
+    extremal system in the first case and for b = 2, a ≥ 7, and it derives the largest number of
+    vertices of a τ-critical hypergraph with transversal number t and edges of size at most r, for t = 3
+    and every r ≥ 2 and for t ≥ 3 and r ≥ 500 t! t^t, with the extremal hypergraphs for t = 3, r ≥ 7 and
+    for t ≥ 3, r ≥ 500 t! t^t.
+  authors:
+    - "XunDi Bai"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "XunDi Bai"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 05C65, 05D15]
+
+sources:
+  - title: "The value of Tuza's number n(a,b) for every b ≥ 2 and large a, and for b = 2 and every a"
+    authors: ["XunDi Bai"]
+    type: original-proof
+    location: "This repository; the proof is described in README.md"
+    relationship: other
+    note: >-
+      The upper bounds, the uniqueness of the extremal systems and the consequences for τ-critical
+      hypergraphs are first presented here. There is an informal manuscript with the same results,
+      "Tuza's conjecture on intersecting set-pair systems" by XunDi Bai (December 2026), which is not
+      yet published and has not been refereed. The problem, the construction and the connection with
+      critical hypergraphs are due to Tuza, see the next entry.
+    author_endorsement: participated
+  - title: "Critical hypergraphs and intersecting set-pair systems"
+    authors: ["Zsolt Tuza"]
+    id: "https://doi.org/10.1016/0095-8956(85)90043-7"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 39 (1985), 134–145"
+    relationship: other
+    note: >-
+      Origin of the problem (Problem 8), of the number n(a,b), of the construction that gives the lower
+      bound, and of the way in which a τ-critical hypergraph gives a set-pair system. The construction
+      and this connection are formalised here again (exists_isTuza, isTuza_system, isTuza_critical, and
+      the lower bounds in the other theorems). The upper bounds that answer the problem are not in the
+      paper. It proves n(a,1) = ⌊(a+2)²/4⌋ for a ≥ 2, which is not formalised here.
+    author_endorsement: not-contacted
+  - title: "On generalized graphs"
+    authors: ["Béla Bollobás"]
+    id: "https://doi.org/10.1007/BF01904851"
+    type: paper
+    location: "Acta Mathematica Academiae Scientiarum Hungaricae 16 (1965), 447–452"
+    relationship: background
+    note: >-
+      The inequality for set-pair systems from which the proof starts. The forms that are needed are
+      proved here, with an additional term.
+  - title: "Ground sets of intersecting set-pair systems and maximal intersecting families"
+    authors: ["Elizaveta Iarovikova", "Andrey Kupavskii", "Hong Liu", "Ilya Lobatskii", "Yakov Shubin"]
+    id: "https://arxiv.org/abs/2611.36499"
+    type: paper
+    location: "Preprint, 2026; arXiv:2611.36499"
+    relationship: background
+    note: "Proves n(a,b) = (1+o(1)) M(a,b) as a tends to infinity, for a ≥ b. It is not used here."
+  - title: "On the maximum number of points in a maximal intersecting family of finite sets"
+    authors: ["Kaushik Majumder"]
+    id: "https://doi.org/10.1007/s00493-015-3275-8"
+    type: paper
+    location: "Combinatorica 37 (2017), 87–97; arXiv:1402.7158"
+    relationship: background
+    note: "States Tuza's problem as a conjecture."
+  - title: "On the number of maximal intersecting k-uniform families and further applications of Tuza's set pair method"
+    authors: ["Zoltán Lóránt Nagy", "Balázs Patkós"]
+    id: "https://doi.org/10.37236/4955"
+    type: paper
+    location: "Electronic Journal of Combinatorics 22 (2015), Paper 1.83; arXiv:1501.00648"
+    relationship: background
+    note: "Further results on set-pair systems and their ground sets, also in the case a = b."
+  - title: "A note on the maximum size of the ground set of skew Bollobás systems"
+    authors: ["Yu Fang", "Xiaomiao Wang", "Tao Feng"]
+    id: "https://doi.org/10.1016/j.disc.2025.114650"
+    type: paper
+    location: "Discrete Mathematics 348 (2025), Paper 114650"
+    relationship: background
+    note: "Exact results for the larger class of skew systems, for which the maximum is a different number."
+  - title: "The maximum size of the partial ground set of skew Bollobás systems"
+    authors: ["Yu Fang", "Tao Feng", "Xiaomiao Wang"]
+    id: "https://arxiv.org/abs/2604.27334"
+    type: paper
+    location: "Preprint, 2026; arXiv:2604.27334"
+    relationship: background
+    note: "Continues the previous paper. It says that the exact values of n(a,b) are not known."
+  - title: "Upper bound on the order of τ-critical hypergraphs"
+    authors: ["András Gyárfás", "Jenő Lehel", "Zsolt Tuza"]
+    id: "https://doi.org/10.1016/0095-8956(82)90065-X"
+    type: paper
+    location: "Journal of Combinatorial Theory, Series B 33 (1982), 161–165"
+    relationship: background
+    note: "Bounds for the number of vertices of τ-critical hypergraphs with edges of a fixed size."
+  - title: "On the minimal number of vertices representing the edges of a graph"
+    authors: ["Paul Erdős", "Tibor Gallai"]
+    id: "https://real.mtak.hu/201132/"
+    type: paper
+    location: "Magyar Tudományos Akadémia Matematikai Kutató Intézetének Közleményei 6 (1961), 181–203"
+    relationship: background
+    note: "The case of graphs: a τ-critical graph with τ = t has at most 2t vertices."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Fully formalised: n(a,b) = M(a,b) for b ≥ 2 and a ≥ 500(b+1)!(b+1)^(b+1) and for b = 2 and a ≥ 2,
+    for the whole ground set and for the union of the sets A_i; the upper bounds for |A_i| ≤ a and
+    arbitrary index sets; Tuza's construction, its size and its uniqueness up to isomorphism for given
+    a, b, m; the characterisation of the extremal systems for b ≥ 2 and large a and for b = 2 and a ≥ 7;
+    the corresponding statements for τ-critical hypergraphs. Not formalised: the uniqueness of the
+    extremal system for b = 2 and a = 4, 5, 6 and of the extremal hypergraph for t = 3 and r = 4, 5, 6,
+    which the manuscript proves with a computer enumeration; Tuza's result for b = 1. Open and not
+    claimed: the problem for b ≥ 3 and b+2 ≤ a < 500(b+1)!(b+1)^(b+1).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The AI chose the problem, found the informal proof, wrote the manuscript and the programs that
+        found the numerical certificates for b = 2, wrote all Lean files, ported them to Lean 4.37.1 and
+        wrote these metadata.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "a personal computer and a cloud container"
+      prompting_notes: >-
+        The author asked for a new method that gives better results than the known ones, then for the
+        extension of the method from b = 2 to larger b, and required a formal verification in Lean
+        before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author set the aim, directed the work and decides what is published. The mathematics and
+    the Lean code were produced by the AI.
+
+fidelity:
+  divergences: >-
+    Tuza states his problem for the largest size of the union of the sets A_i and also asks whether this
+    number is n(a,b). Both forms are proved (tuza_large_left, tuza_two_left and tuza_large, tuza_two).
+    The condition a ≥ b+2 of the problem is replaced by a ≥ 500(b+1)!(b+1)^(b+1) for b ≥ 3, so the
+    problem is answered only in part; for b = 2 it is replaced by a ≥ 2, which is weaker than the
+    condition of the problem. The number n(a,b) is not defined in Lean. The statements say that M(a,b)
+    is the greatest element of the set of all sizes that occur. The sizes are elements of ℕ∞, because
+    infinite index sets are allowed. The vertices of a hypergraph are the elements of its edges, so
+    there are no isolated vertices. The formal proof for large a uses sums of weights instead of random
+    orders; see README.md for the other differences from the manuscript.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 and Claude Opus 5.6, in separate sessions"
+  notes: >-
+    The informal proof and the formal statements were reviewed by AI in separate sessions. No human has
+    checked the informal proof line by line, and there has been no peer review. As an independent test,
+    all systems for b = 2 and a ≤ 6 were enumerated by computer, and the largest sizes agree with the
+    theorem.
+
+alignment:
+  namespace: "SetPair"
+  statements:
+    - source: "Tuza 1985, Problem 8, for b ≥ 2 and large a (the whole ground set)"
+      lean: "SetPair.tuza_large"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "groundSizes a b is the set of all sizes of ground sets, M a b is Tuza's number. The bound for a is not in the original problem."
+    - source: "Tuza 1985, Problem 8, for b = 2 and every a ≥ 2 (the whole ground set)"
+      lean: "SetPair.tuza_two"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "The original problem has a ≥ 4 for b = 2."
+    - source: "Tuza 1985, Problem 8, for b ≥ 2 and large a (the union of the sets A_i)"
+      lean: "SetPair.tuza_large_left"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+    - source: "Tuza 1985, Problem 8, for b = 2 and every a ≥ 2 (the union of the sets A_i)"
+      lean: "SetPair.tuza_two_left"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+    - source: "The upper bound for b ≥ 2 and large a"
+      lean: "SetPair.ground_le_large"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "For |A_i| ≤ a, for any index set and in all universes."
+    - source: "The upper bound for b = 2"
+      lean: "SetPair.ground_le_two"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "For |A_i| ≤ a, for any index set and in all universes."
+    - source: "The extremal systems for b ≥ 2 and large a"
+      lean: "SetPair.ground_eq_large_iff"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "An equivalence. The structure IsTuza describes Tuza's construction inside of a given system."
+    - source: "The extremal systems for b = 2"
+      lean: "SetPair.ground_eq_two_iff"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "For a ≥ 7 only. For a = 2 and a = 3 the statement is false."
+    - source: "The best m in Tuza's construction"
+      lean: "SetPair.tuzaSize_eq_M_iff"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "mStar a b is ⌈b(a+b)/(b+1)⌉, written with division of natural numbers."
+    - source: "Tuza's construction (Tuza 1985), existence"
+      lean: "SetPair.exists_isTuza"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "Stated for all natural numbers a, b, m; only b ≤ m ≤ a+b is of interest."
+    - source: "Tuza's construction (Tuza 1985), the size of the ground set"
+      lean: "SetPair.isTuza_system"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+    - source: "Tuza's construction, uniqueness up to isomorphism for given a, b, m"
+      lean: "SetPair.isTuza_unique"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+    - source: "The largest number of vertices of a τ-critical hypergraph with τ = t ≥ 3, large r"
+      lean: "SetPair.vmax_large"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "criticalSizes r t is the set of all numbers of vertices for edges of size at most r."
+    - source: "The largest number of vertices of a τ-critical hypergraph with τ = 3"
+      lean: "SetPair.vmax_three"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+    - source: "The extremal τ-critical hypergraphs for τ = t ≥ 3 and large r"
+      lean: "SetPair.critical_eq_large_iff"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "An equivalence. The index set of the set-pair system is the set of the edges."
+    - source: "The extremal τ-critical hypergraphs for τ = 3"
+      lean: "SetPair.critical_eq_three_iff"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+      note: "For r ≥ 7 only."
+    - source: "The critical hypergraphs of Tuza's construction (Tuza 1985)"
+      lean: "SetPair.isTuza_critical"
+      module: "TuzaSetPair.Statements"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. Claude (Anthropic) was used as described under automation.
